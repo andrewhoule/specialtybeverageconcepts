@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% if page.url !== "/" and title %}{{ title | default("Specialty Beverage Concepts") | escape }} | {% endif %}Specialty Beverage Concepts</title>
+    {% if redirect %}
+    <link rel="canonical" href="{{ redirect | url }}">
+    <meta http-equiv="refresh" content="0; url={{ redirect | url }}">
+    {% endif %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter&amp;family=Open+Sans:wght@600&amp;display=swap">
+    <link rel="stylesheet" href="{{ '/styles/app.css' | url }}">
+    <script src="{{ '/scripts/mobile-navigation.js' | url }}" defer></script>
+    {% if pdfPreview %}
+    <script src="{{ '/scripts/pdf-preview.js' | url }}" defer></script>
+    {% endif %}
+  </head>
+  <body>
+    {% include "header.njk" %}
+    <main id="wrapper-w485fd3b86aa7d22" class="page-content">
+      <article id="block-bw2605c94d766dd3" class="block-type-content">
+        <h1 class="entry-title">{{ title | default("Specialty Beverage Concepts") | escape }}</h1>
+        <div class="entry-content">
+          {{ content | safe }}
+        </div>
+      </article>
+    </main>
+    {% include "footer.njk" %}
+  </body>
+</html>

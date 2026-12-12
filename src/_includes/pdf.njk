@@ -1,0 +1,6 @@
+{% macro brochure(path, label) %}
+<div class="wp-block-file">
+  <object class="wp-block-file__embed" data="{{ path | url }}" type="application/pdf" aria-label="{{ label | escape }}"></object>
+  <a href="{{ path | url }}">View {{ label | escape }} (PDF)</a>
+</div>
+{% endmacro %}

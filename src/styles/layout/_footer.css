@@ -1,0 +1,129 @@
+.site-footer {
+  width: min(1032px, calc(100% - 24px));
+  margin-inline: auto;
+  padding-block: 126px 134px;
+  color: #14100d;
+  font: 12px/1.5 "Open Sans", Arial, sans-serif;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px 30px;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible,
+.site-footer [aria-current="page"] {
+  color: #fff;
+}
+
+.site-footer__mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding-block: 20px;
+  }
+
+  .site-footer__desktop {
+    display: none;
+  }
+
+  .site-footer__mobile {
+    display: block;
+  }
+
+  .site-footer__mobile > summary {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    padding-inline: 7px;
+    list-style: none;
+    color: #f41409;
+    cursor: pointer;
+    font: 14px/1.2 Bitter, Georgia, serif;
+    text-shadow: 0 1px 1px rgb(255 255 255 / 75%);
+  }
+
+  .site-footer__mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-footer__menu-icon {
+    width: 15px;
+    height: 9px;
+    border-block: 1px solid #1d2425;
+    background: linear-gradient(#1d2425, #1d2425) center / 100% 1px no-repeat;
+  }
+
+  .site-footer__mobile nav {
+    color: #f41409;
+    font: 14px/18px Bitter, Georgia, serif;
+  }
+
+  .site-footer__mobile ul {
+    display: block;
+  }
+
+  .site-footer__mobile li {
+    border-top: 1px solid rgb(29 36 37 / 16%);
+  }
+
+  .site-footer__mobile li ul {
+    margin-inline-start: 20px;
+    background-color: #eee;
+  }
+
+  .site-footer__mobile li ul > li {
+    border-top-color: #ddd;
+  }
+
+  .site-footer__mobile a,
+  .site-footer__mobile li summary {
+    display: block;
+    padding: 5px 15px;
+    color: inherit;
+    text-transform: none;
+  }
+
+  .site-footer__mobile li summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .site-footer__mobile li summary::after {
+    display: inline-block;
+    margin-inline-start: 9px;
+    content: "▸";
+    font-size: 12px;
+  }
+
+  .site-footer__mobile li details[open] > summary::after {
+    transform: rotate(90deg);
+  }
+
+  .site-footer__mobile a:is(:hover, :focus-visible),
+  .site-footer__mobile li summary:is(:hover, :focus-visible) {
+    color: #fff;
+  }
+
+  .site-footer__mobile li ul a[aria-current="page"] {
+    color: inherit;
+  }
+
+  .site-footer__mobile li ul :is(a, summary):is(:hover, :focus-visible) {
+    color: #a91c14;
+    text-decoration: underline;
+  }
+}

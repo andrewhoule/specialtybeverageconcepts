@@ -1,0 +1,194 @@
+/* Content styles from the WordPress Headway Fresh theme. */
+body, h1, h2, h3, h4, h5, h6, a, img {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font: inherit;
+	vertical-align: baseline;
+}
+
+body {
+	line-height: 1;
+	margin: 0;
+	background-color: #fff;
+}
+.block-type-content img {
+	max-width: 100%;
+}
+
+.block-type-content .entry-title {
+  margin: 0 0 5px;
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+.block-type-content .entry-title a {
+  color: inherit;
+  font-size: inherit;
+  text-decoration: inherit;
+}
+
+.block-type-content .entry-content {
+  width: 100%;
+  margin: 20px 0;
+  box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+}
+
+.block-type-content .entry-content:first-child {
+  margin-top: 0;
+}
+
+.entry-content h1,
+.entry-content h2 {
+  margin: 0 0 20px;
+}
+
+.entry-content h3,
+.entry-content h4,
+.entry-content h5,
+.entry-content h6 {
+  margin: 0 0 15px;
+}
+
+.entry-content p {
+  margin: 0 0 15px;
+}
+
+.entry-content hr {
+  background-color: #ccc;
+  border: 0;
+  height: 1px;
+  margin: 0 0 15px;
+}
+
+.entry-content ol,
+.entry-content ul {
+  padding: 0 0 0 40px;
+  margin: 15px 0;
+}
+
+.entry-content ol ol,
+.entry-content ul ul {
+  margin: 0;
+}
+
+.entry-content ul li {
+  list-style: disc;
+}
+
+.entry-content ul ul li {
+  list-style: circle;
+}
+
+.entry-content ul ul ul li {
+  list-style: square;
+}
+
+.entry-content ol li {
+  list-style: decimal;
+}
+
+.entry-content ol ol li {
+  list-style: lower-alpha;
+}
+
+.entry-content ol ol ol li {
+  list-style: lower-roman;
+}
+
+.alignleft {
+  float: left;
+  margin: 0 7px 0 0;
+}
+
+.alignright {
+  float: right;
+  margin: 0 0 0 7px;
+}
+
+.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  clear: both;
+}
+
+body p {
+  margin-bottom: 14px;
+}
+
+h1,
+h2,
+h3 {
+  color: #414141;
+}
+
+a {
+  color: #F0241A;
+}
+
+body {
+  font-size: 14px;
+  font-family: "Bitter";
+  line-height: 150%;
+  color: #7E8184;
+}
+
+body {
+  background-color: #FFFFFF;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+}
+
+.block-type-content .entry-title {
+  font-size: 26px;
+  color: #515151;
+  line-height: 130%;
+  font-style: normal;
+  font-weight: bold;
+}
+
+.block-type-content div.entry-content,
+.block-type-content div.entry-content p {
+  color: #000000;
+  font-size: 14px;
+  line-height: 180%;
+}
+
+.block-type-content div.entry-content h1,
+.block-type-content div.entry-content h2,
+.block-type-content div.entry-content h3 {
+  font-size: 20px;
+  line-height: 180%;
+}
+
+.block-type-content div.entry-content h4,
+.block-type-content div.entry-content h5 {
+  font-size: 16px;
+  line-height: 180%;
+}
+
+.block-type-content div.entry-content a.more-link {
+  text-decoration: none;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 4px;
+  padding-top: 0px;
+  padding-right: 0px;
+  padding-bottom: 0px;
+  padding-left: 0px;
+}
+
+div#block-bw2605c94d766dd3 .entry-content p {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+div#block-bw2605c94d766dd3 {
+  font-family: "Open Sans";
+}
+

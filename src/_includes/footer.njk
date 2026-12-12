@@ -1,0 +1,70 @@
+{% set links = [
+  { label: "Home", href: "/" },
+  { label: "Service", href: "/service/" },
+  { label: "Machines", href: "/espresso-cappuccino-machines/", children: [
+    { label: "Faema Espresso", href: "/espresso-cappuccino-machines/faema-espresso/" },
+    { label: "Casadio Espresso", href: "/espresso-cappuccino-machines/casadio-espresso/" },
+    { label: "Valexia By Izzo Espresso", href: "/espresso-cappuccino-machines/valexia-espresso/" }
+  ] },
+  { label: "Products", href: "/products/", children: [
+    { label: "Coffee & Espresso", href: "/teas-smoothies-sauces/coffee-espresso/" },
+    { label: "Teas", children: [
+      { label: "Mighty Leaf Tea Beverages and Display", href: "/teas-smoothies-sauces/mighty-leaf-tea-beverages-and-display/" },
+      { label: "Tea & Company Teas", href: "/teas-smoothies-sauces/tea-company-teas/" },
+      { label: "Mighty Leaf Premium Tea Experience", href: "/teas-smoothies-sauces/mighty-leaf-premium-tea-experience-2/" }
+    ] },
+    { label: "Smoothie Mixes", children: [
+      { label: "Monin Smoothies", href: "/teas-smoothies-sauces/morin-smooties/" },
+      { label: "1883 Smoothie Mix", href: "/teas-smoothies-sauces/1883-smoothie-mix-2/" }
+    ] },
+    { label: "Sauces", children: [
+      { label: "Ghirardelli Sauces", href: "/teas-smoothies-sauces/ghirardelli-sauces-2/" },
+      { label: "Hollander Sauces", href: "/teas-smoothies-sauces/hollander-sauces/" }
+    ] },
+    { label: "1883 Syrups", children: [
+      { label: "1883 Syrup Collection", href: "/products/syrups/" },
+      { label: "1883 Selling Points Image", href: "/products/syrups/1883-selling-points-image/" },
+      { label: "1883 Selling Points", href: "/products/syrups/1883-selling-points-2/" }
+    ] },
+    { label: "Barista Fria", href: "/barista-fria/" },
+    { label: "Big Train", href: "/products/big-train/" },
+    { label: "Oregon Chai", href: "/products/oregon-chai-2/" }
+  ] },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/", children: [
+    { label: "Contact Page", href: "/contact/" },
+    { label: "Email Us", href: "mailto:CustomerService@SpecialtyBeverageConcepts.com" },
+    { label: "Call Us (800) 591-9923", href: "tel:+18005919923" }
+  ] },
+  { label: "(800) 591-9923", href: "tel:+18005919923" }
+] %}
+{% macro footerLinks(items, currentUrl, mobile) %}
+<ul>
+  {% for item in items %}
+  <li>
+    {% if mobile and item.children %}
+    <details>
+      <summary>{{ item.label | escape }}</summary>
+      {{ footerLinks(item.children, currentUrl, mobile) }}
+    </details>
+    {% else %}
+    <a href="{{ item.href | url }}"{% if currentUrl === item.href %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+<footer class="site-footer">
+  <nav class="site-footer__desktop" aria-label="Footer navigation">
+    {{ footerLinks(links, page.url, false) }}
+  </nav>
+  <details class="site-footer__mobile">
+    <summary>
+      Menu
+      <span class="site-footer__menu-icon" aria-hidden="true"></span>
+    </summary>
+    <nav aria-label="Footer navigation">
+      {{ footerLinks(links, page.url, true) }}
+    </nav>
+  </details>
+</footer>

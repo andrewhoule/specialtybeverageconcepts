@@ -1,0 +1,66 @@
+{% set items = [
+  { label: "Home", href: "/" },
+  { label: "Machines", href: "/espresso-cappuccino-machines/", children: [
+    { label: "Faema Espresso", href: "/espresso-cappuccino-machines/faema-espresso/" },
+    { label: "Casadio Espresso", href: "/espresso-cappuccino-machines/casadio-espresso/" },
+    { label: "Valexia Espresso", href: "/espresso-cappuccino-machines/valexia-espresso/" }
+  ] },
+  { label: "Products", href: "/products/", children: [
+    { label: "Coffee & Espresso", href: "/teas-smoothies-sauces/coffee-espresso/" },
+    { label: "Teas, Smoothies & Sauces", href: "/teas-smoothies-sauces/" },
+    { label: "1883 Syrups", href: "/products/syrups/" },
+    { label: "Big Train", href: "/products/big-train/" },
+    { label: "Oregon Chai", href: "/products/oregon-chai-2/" },
+    { label: "Barista Fria", href: "/barista-fria/" }
+  ] },
+  { label: "Service", href: "/service/" },
+  { label: "Water Treatment", href: "/water-purification/" },
+  { label: "Showroom", href: "/showroom-2/" },
+  { label: "Contact", href: "/contact/" },
+  { label: "About", href: "/about/" }
+] %}
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <a href="{{ '/' | url }}">
+        <img src="{{ '/media/uploads/2022/02/SBC-Logo-Fresh.red-1.png' | url }}" alt="Specialty Beverage Concepts, Inc." width="323" height="99">
+      </a>
+    </div>
+    <div class="site-header__contact">
+      <a href="tel:+18005919923">(800) 591-9923</a>
+      <span aria-hidden="true">|</span>
+      <a href="mailto:CustomerService@SpecialtyBeverageConcepts.com" aria-label="Email customer service">CustomerService@</a>
+    </div>
+    <nav class="site-header__nav" aria-label="Main navigation">
+      <select class="site-header__select" aria-label="Navigate to page">
+        <option value="">-- Navigation --</option>
+        {% for item in items %}
+        <option value="{{ item.href | url }}"{% if page.url === item.href %} selected{% endif %}>{{ item.label | escape }}</option>
+        {% for child in item.children %}
+        <option value="{{ child.href | url }}"{% if page.url === child.href %} selected{% endif %}>- {{ child.label | escape }}</option>
+        {% endfor %}
+        {% endfor %}
+      </select>
+      <ul class="site-header__menu">
+        {% for item in items %}
+        {% set active = page.url === item.href %}
+        {% if item.href === "/espresso-cappuccino-machines/" and page.url.indexOf(item.href) === 0 %}
+          {% set active = true %}
+        {% elif item.href === "/products/" and (page.url.indexOf(item.href) === 0 or page.url.indexOf("/teas-smoothies-sauces/") === 0 or page.url === "/barista-fria/") %}
+          {% set active = true %}
+        {% endif %}
+        <li>
+          <a href="{{ item.href | url }}"{% if page.url === item.href %} aria-current="page"{% elif active %} class="is-active"{% endif %}>{{ item.label | escape }}</a>
+          {% if item.children %}
+          <ul class="site-header__submenu">
+            {% for child in item.children %}
+            <li><a href="{{ child.href | url }}"{% if page.url === child.href %} aria-current="page"{% endif %}>{{ child.label | escape }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>
